@@ -1,0 +1,198 @@
+name: File_mesh_test
+scene:
+- type: shiny_diffuse_shader
+  values:
+    name: shiny2
+    texture:
+    diffuse:
+      r: 2.00000002980232e-1
+      g: 2.00000002980232e-1
+      b: 2.00000002980232e-1
+    shininess: 3.00000011920929e-1
+- type: glass_shader
+  values:
+    name: glassy2
+    eta: 1.20000004768372
+    color:
+      r: 8.00000011920929e-1
+      g: 8.00000011920929e-1
+      b: 8.00000011920929e-1
+    absorptionDistance: 7.0
+    absorptionColor:
+      r: 3.31048853695393e-2
+      g: 4.47988599538803e-1
+      b: 3.31048853695393e-2
+- type: diffuse_shader
+  values:
+    name: simply
+    texture:
+    diffuse:
+      r: 0.4
+      g: 0
+      b: 0
+
+- type: file_mesh
+  values:
+    name: sponza
+    filename: sponza-crytek.obj
+    smooth_normals: false
+    instance:
+      name: sponza.instance
+      geometry: sponza
+      transform:
+        # Initial guess: Crytek Sponza is typically large; start scaled down.
+        scaleeq: 0.05
+        rotateY: 90
+        translate: [0, 0.05, 0]
+
+# - type: file_mesh
+#   values:
+#     name: sponza
+#     filename: sponza.obj
+#     smooth_normals: false
+#     instance:
+#       name: sponza.instance
+#       geometry: sponza
+#       transform:
+#         # Initial guess: Crytek Sponza is typically large; start scaled down.
+#         scaleeq: 0.05
+#         rotateY: 90
+#         translate: [0, 0.05, 0]
+
+# - type: file_mesh
+#   values:
+#     name: sponza
+#     filename: sponza.obj
+#     smooth_normals: false
+#     instance:
+#       name: sponza.instance
+#       geometry: sponza
+#       transform:
+#         # Initial guess: Crytek Sponza is typically large; start scaled down.
+#         scaleeq: 0.05
+#         rotateY: 90
+#         translate: [0, 0.05, 0]
+
+# - type: file_mesh
+#   values:
+#     name: monkey
+#     filename: sponza.obj
+#     smooth_normals: false
+#     instance:
+#       name: monkey.instance
+#       shaders:
+#       - simply
+#       geometry: monkey
+#       transform:
+#         #rotateX: -45
+#         scaleeq: 0.05
+#         #rotateY: 100
+#         #translate: [-1.5, 0.5, -1]
+
+# - type: file_mesh
+#   values:
+#     name: monkey
+#     filename: monkey.obj
+#     smooth_normals: false
+#     instance:
+#       name: monkey.instance
+#       geometry: monkey
+#       transform:
+#         #rotateX: -45
+#         #scaleeq: 4.0
+#         #rotateY: 70
+#         #translate: [0, 1.0, 0]
+
+# - type: file_mesh
+#   values:
+#     name: rungholt
+#     filename: rungholt.obj
+#     smooth_normals: false
+#     instance:
+#       name: rungholt.instance
+#       geometry: rungholt
+#       transform:
+#         #rotateX: -45
+#         #scaleeq: 4.0
+#         #rotateY: 70
+#         #translate: [0, 1.0, 0]
+
+# - type: file_mesh
+#   values:
+#     name: rungholt
+#     filename: head.obj
+#     smooth_normals: true
+#     instance:
+#       name: rungholt.instance
+#       #shaders:
+#       #- simply
+#       geometry: rungholt
+#       transform:
+#         #rotateX: -45
+#         scaleeq: 9 #0.03
+#         #rotateY: -130
+#         translate: [-1.9, 1.7, -0.4]
+
+# - type: file_mesh
+#   values:
+#     name: rungholt
+#     filename: sponza.obj
+#     smooth_normals: false
+#     instance:
+#       name: rungholt.instance
+#       #shaders:
+#       #- simply
+#       geometry: rungholt
+#       transform:
+#         #rotateX: -45
+#         scaleeq:  0.5
+#         rotateY: 0
+#         translate: [-13.5, 4.5, -1]
+
+# - type: file_mesh
+#   values:
+#     name: rungholt
+#     filename: pbr-mat-ext.obj
+#     smooth_normals: false
+#     instance:
+#       name: rungholt.instance
+#       #shaders:
+#       #- simply
+#       geometry: rungholt
+#       transform:
+#         rotateZ: 15
+#         scaleeq:  0.8
+#         rotateY: 0
+#         translate: [0, 0.2, 0]
+
+# - type: file_mesh
+#   values:
+#     name: rungholt
+#     filename: erato-1.obj
+#     smooth_normals: false
+#     instance:
+#       name: rungholt.instance
+#       #shaders:
+#       #- glassy2
+#       geometry: rungholt
+#       transform:
+#         rotateX: 90
+#         scaleeq:  0.1
+#         rotateY: -100
+#         #translate: [-2.5, 1.5, -1]
+#         translate: [-1482, -1272.8, 898.5]
+
+# - type: file_mesh
+#   values:
+#     name: rungholt
+#     filename: fireplace_room.obj
+#     smooth_normals: false
+#     instance:
+#       name: rungholt.instance
+#       geometry: rungholt
+#       transform:
+#         #rotateX: -45
+#         scaleeq:  1
+#         rotateY: 45
+#         #translate: [-2.5, 1.5, -1]
+#         #translate: [-10, 2, 0]# 

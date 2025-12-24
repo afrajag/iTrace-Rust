@@ -1,0 +1,66 @@
+name: Scene
+
+image:
+  resolutionX: 1920
+  resolutionY: 1080
+  aaMin: 0
+  aaMax: 1
+  aaSamples: 4
+  filter: gaussian
+  gi.engine: path
+  gi.samples: 16
+
+include_path:
+  - "/Users/afrajag/Desktop/Rust test/iTrace/Rust_from_Java/examples"
+
+texture_path:
+  - "/Users/afrajag/Desktop/Rust test/iTrace/Rust_from_Java/examples"
+
+scene:
+  - type: pinhole
+    values:
+      name: camera
+      fov: 39.5977519
+      aspect: 1.77777778
+      shutter.open: 0.0
+      shutter.close: 0.0
+      shift.x: 0.0
+      shift.y: 0.0
+      transform:
+        m00: 0.685920656
+        m01: -0.324013472
+        m02: 0.65155822
+        m03: 7.35889149
+        m10: 0.0
+        m11: 0.895395637
+        m12: 0.445271403
+        m13: 4.95830917
+        m20: -0.727676332
+        m21: -0.305420846
+        m22: 0.614170372
+        m23: 6.92579079
+        m30: 0.0
+        m31: 0.0
+        m32: 0.0
+        m33: 1.0
+  - type: sunsky
+    values:
+      name: sunsky
+      up: { x: 0.0, y: 1.0, z: 0.0 }
+      east: { x: 1.0, y: 0.0, z: 0.0 }
+      sunDirection:
+        x: 0.3
+        y: 1.0
+        z: -0.2
+      turbidity: 3.0
+      samples: 64
+      extendSky: false
+      groundColor: null
+  - type: file_mesh
+    values:
+      name: scene_mesh
+      filename: prova.obj
+      smooth_normals: true
+      instance:
+        name: scene_mesh.instance
+        geometry: scene_mesh

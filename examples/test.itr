@@ -1,0 +1,416 @@
+name: Test Scene
+
+image:
+  resolutionX: 400
+  resolutionY: 225
+  aaMin: 0
+  aaMax: 1
+  aaSamples: 4
+  aaContrast: 0
+  aaJitter: false
+  aaCache: false
+  sampler:
+  #filter: triangle
+  filter: gaussian
+  # Brighten interiors and allow indirect light.
+  gi.engine: path
+  gi.igi.samples: 256
+  gi.igi.sets: 1
+  gi.igi.bias: 0.00003
+  gi.igi.bias_samples: 0
+  exposure: -2.5
+
+texture_path:
+- /Users/afrajag/Dropbox/Developing/Raytrace/sunflow_harium_test/examples/
+- /Users/afrajag/Desktop/Rust test/objs/bmw/
+- /Users/afrajag/Desktop/Rust test/objs/head/
+- /Users/afrajag/Desktop/Rust test/objs/sponza/
+- /Users/afrajag/Desktop/Rust test/objs/sponza-crytek/textures/
+- /Users/afrajag/Desktop/Rust test/objs/erato/
+- /Users/afrajag/Desktop/Rust test/objs/fireplace_room/
+- /Users/afrajag/Desktop/Rust test/objs/rungholt/
+- /Users/afrajag/Desktop/Rust test/objs/living_room/
+- /Users/afrajag/Desktop/Rust test/objs/san-miguel/
+- /Users/afrajag/Desktop/Rust test/objs/hdr/
+
+include_path:
+- /Users/afrajag/Desktop/Rust test/objs/bmw/
+- /Users/afrajag/Desktop/Rust test/objs/head/
+- /Users/afrajag/Desktop/Rust test/objs/sponza/
+- /Users/afrajag/Desktop/Rust test/objs/sponza-crytek/
+- /Users/afrajag/Desktop/Rust test/objs/erato/
+- /Users/afrajag/Desktop/Rust test/objs/fireplace_room/
+- /Users/afrajag/Desktop/Rust test/objs/rungholt/
+- /Users/afrajag/Desktop/Rust test/objs/living_room/
+- /Users/afrajag/Desktop/Rust test/objs/san-miguel/
+- /Users/afrajag/Desktop/Rust test/objs/
+
+include:
+- test_include.itr
+
+scene:
+
+- type: pinhole
+  values:
+    name: pinhole
+    eye:
+      x: 0.08
+      y: 0.18
+      z: -0.55
+    target:
+      x: 0.08
+      y: 0.18
+      z: 0.55
+    up:
+      x: 0
+      y: 1
+      z: 0
+    shutterOpen: 0.0
+    shutterClose: 0.0
+    aspect: 1.77778
+    # Slightly wider so we can orient ourselves.
+    fov: 62.0
+    shiftX: 0.0
+    shiftY: 0.0
+
+# - type: pinhole
+#   values:
+#     name: pinhole
+#     eye:
+#       x: 0.08
+#       y: 0.18
+#       z: -0.55
+#     target:
+#       x: 0.08
+#       y: 0.18
+#       z: 0.55
+#     up:
+#       x: 0
+#       y: 1
+#       z: 0
+#     shutterOpen: 0.0
+#     shutterClose: 0.0
+#     aspect: 1.77778
+#     # Slightly wider so we can orient ourselves.
+#     fov: 62.0
+#     shiftX: 0.0
+#     shiftY: 0.0
+
+- type: sunsky
+  values:
+    name: sunsky
+    up:
+      x: 0
+      y: 1
+      z: 0
+    east:
+      x: 0
+      y: 0
+      z: 1
+    sunDirection:
+      x: 0
+      y: 1
+      z: 1
+    turbidity: 3.0
+    samples: 64
+    extendSky: false
+    groundColor: null
+
+- type: sphere
+  values:
+    name: corridor_area_0
+    center:
+      x: 0.08
+      y: 0.25
+      z: -0.10
+    radius: 0.05
+    samples: 32
+    color:
+      r: 1.0
+      g: 0.92
+      b: 0.75
+    radiance: 35.0
+
+- type: normal_map
+  values:
+    name: bumpy_01
+    texture: textures/brick_normal.jpg
+
+- type: bump_map
+  values:
+    name: bumpy_02
+    scale: 1.99999995529652e-2
+    texture: textures/dirty_bump.jpg
+
+- type: bump_map
+  values:
+    name: bumpy_03
+    scale: 1.99999995529652e-2
+    texture: textures/reptileskin_bump.png
+
+- type: bump_map
+  values:
+    name: bumpy_04
+    scale: 1.50000005960464e-1
+    texture: textures/shiphull_bump.png
+
+- type: bump_map
+  values:
+    name: bumpy_05
+    scale: 1.50000005960464e-1
+    texture: textures/slime_bump.jpg
+
+- type: shiny_diffuse_shader
+  values:
+    name: default
+    texture:
+    diffuse:
+      r: 2.00000002980232e-1
+      g: 2.00000002980232e-1
+      b: 2.00000002980232e-1
+    shininess: 3.00000011920929e-1
+
+- type: glass_shader
+  values:
+    name: glassy
+    eta: 1.20000004768372
+    color:
+      r: 8.00000011920929e-1
+      g: 8.00000011920929e-1
+      b: 8.000000119209 29e-1
+    absorptionDistance: 7.0
+    absorptionColor:
+      r: 3.31048853695393e-2
+      g: 4.47988599538803e-1
+      b: 3.31048853695393e-2
+
+- type: diffuse_shader
+  values:
+    name: simple_red
+    texture:
+    diffuse:
+      r: 4.47988599538803e-1
+      g: 1.9606739282608e-2
+      b: 1.9606739282608e-2
+
+- type: diffuse_shader
+  values:
+    name: simple_green
+    texture:
+    diffuse:
+      r: 1.9606739282608e-2
+      g: 4.47988599538803e-1
+      b: 1.9606739282608e-2
+
+- type: diffuse_shader
+  values:
+    name: simple_yellow
+    texture:
+    diffuse:
+      r: 6.0382753610611e-1
+      g: 6.0382753610611e-1
+      b: 3.31048853695393e-2
+
+- type: diffuse_shader
+  values:
+    name: floor
+    texture: textures/brick_color.jpg
+    diffuse:
+      r: 1
+      g: 1
+      b: 1
+
+- type: plane
+  values:
+    name: plane_0
+    accel:
+    instance:
+      name: plane_0.instance
+      geometry: plane_0
+      shaders:
+      - floor
+      #modifiers:
+      #- bumpy_01
+    center:
+      x: 0
+      y: 0
+      z: 0
+    point1:
+      x: 4
+      y: 0
+      z: 3
+    point2:
+      x: -3
+      y: 0
+      z: 4
+    normal: null
+
+# - type: teapot
+#   values:
+#     name: teapot_0
+#     accel:
+#     subdivs: 20
+#     smooth: false
+
+# - type: instance
+#   values:
+#     name: teapot_0.instance
+#     geometry: teapot_0
+#     shaders:
+#     - simple_green
+#     modifiers:
+#     - bumpy_03
+#     transform:
+#       transforms:
+#       - m00: -7.60712707415223e-3
+#         m01: 1.63135398179293e-2
+#         m02: 7.1308747795484351e-10
+#         m03: 1.5
+#         m10: 0
+#         m11: -7.8680495452232435e-10
+#         m12: 1.79999992251396e-2
+#         m13: 0
+#         m20: 1.63135398179293e-2
+#         m21: 7.60712707415223e-3
+#         m22: 3.3251806863532352e-10
+#         m23: -1
+#       interpolation: none
+
+#- type: teapot
+#  values:
+#    name: teapot_0
+#    accel:
+#    instance:
+#      name: teapot_0.instance
+#      geometry: teapot_0
+#      shaders:
+#      - simple_green
+#      modifiers:
+#      - bumpy_03
+#      transform:
+#        transforms:
+#        - m00: -7.60712707415223e-3
+#          m01: 1.63135398179293e-2
+#          m02: 7.1308747795484351e-10
+#          m03: 1.5
+#          m10: 0
+#          m11: -7.8680495452232435e-10
+#          m12: 1.79999992251396e-2
+#          m13: 0
+#          m20: 1.63135398179293e-2
+#          m21: 7.60712707415223e-3
+#          m22: 3.3251806863532352e-10
+#          m23: -1
+#        interpolation: none
+#    subdivs: 20
+#    smooth: false
+#  type: geom:sphere
+#  values:
+#    name: sphere_0
+#    accel:
+#    instance:
+#      name: sphere_0.instance
+#      geometry: sphere_0
+#      shaders:
+#      - glassy
+#      transform:
+#        transforms:
+#        - m00: -6.33927285671234e-1
+#          m01: -7.79755234718323e-1
+#          m02: -1.11360585689545
+#          m03: 1.5
+#          m10: 0
+#          m11: 1.22872805595398
+#          m12: -8.60364675521851e-1
+#          m13: 1.5
+#          m20: 1.35946178436279
+#          m21: -3.6360576748848e-1
+#          m22: -5.19282817840576e-1
+#          m23: 3
+#        interpolation: none
+#    center: null
+#    radius: 0
+#  type: geom:sphere
+#  values:
+#    name: sphere_1
+#    accel:
+#    instance:
+#      name: sphere_1.instance
+#      geometry: sphere_1
+#      shaders:
+#      - default
+#      modifiers:
+#      - bumpy_05
+#      transform:
+#        transforms:
+#        - m00: -6.33927285671234e-1
+#          m01: -7.79755234718323e-1
+#          m02: -1.11360585689545
+#          m03: 1.5
+#          m10: 0
+#          m11: 1.22872805595398
+#          m12: -8.60364675521851e-1
+#          m13: 1.5
+#          m20: 1.35946178436279
+#          m21: -3.6360576748848e-1
+#          m22: -5.19282817840576e-1
+#          m23: -5
+#        interpolation: none
+#    center: null
+#    radius: 0
+#  type: teapot
+#  values:
+#    name: teapot_1
+#    accel:
+#    instance:
+#      name: teapot_1.instance
+#      geometry: teapot_0
+#      shaders:
+#      - simple_yellow
+#      modifiers:
+#      - bumpy_04
+#      transform:
+#        transforms:
+#        - m00: -7.60712707415223e-3
+#          m01: 1.63135398179293e-2
+#          m02: 7.1308747795484351e-10
+#          m03: -1.5
+#          m10: 0
+#          m11: -7.8680495452232435e-10
+#          m12: 1.79999992251396e-2
+#          m13: 0
+#          m20: 1.63135398179293e-2
+#          m21: 7.60712707415223e-3
+#          m22: 3.3251806863532352e-10
+#          m23: -3
+#        interpolation: none
+#    subdivs: 1
+#    smooth: false
+#  type: teapot
+#  values:
+#    name: teapot_3
+#    accel:
+#    instance:
+#      name: teapot_3.instance
+#      geometry: teapot_0
+#      shaders:
+#      - simple_red
+#      modifiers:
+#      - bumpy_02
+#      transform:
+#        transforms:
+#        - m00: -7.60712707415223e-3
+#          m01: 1.63135398179293e-2
+#          m02: 7.1308747795484351e-10
+#          m03: -1.5
+#          m10: 0
+#          m11: -7.8680495452232435e-10
+#          m12: 1.79999992251396e-2
+#          m13: 0
+#          m20: 1.63135398179293e-2
+#          m21: 7.60712707415223e-3
+#          m22: 3.3251806863532352e-10
+#          m23: 1
+#        interpolation: none
+#    subdivs: 1
+#    smooth: false

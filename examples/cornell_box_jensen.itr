@@ -1,0 +1,163 @@
+name: cornell_box_jensen
+
+# Tip: `.itr` supports optional namespaces to avoid plugin name collisions:
+#   - `geom:sphere` vs `light:sphere`
+#   - `geom:triangle_mesh` vs `light:triangle_mesh`
+# When no namespace is provided, the parser tries to infer the category.
+
+# NOTE: In .itr, `image` is used for engine options before scene nodes.
+image:
+  # Image / sampling
+  resolutionX: 800
+  resolutionY: 600
+  aaMin: 0
+  aaMax: 2
+  filter: gaussian
+
+  # Trace depths
+  depths.diffuse: 4
+  depths.reflection: 3
+  depths.refraction: 2
+
+  # Caustic photons
+  photons.caustics.emit: 1000000
+  photons.caustics.map: kd
+  photons.caustics.gather: 100
+  photons.caustics.radius: 0.5
+  caustics.emit: 1000000
+  caustics: kd
+  caustics.gather: 100
+  caustics.radius: 0.5
+
+  # Global illumination
+  gi.engine: path
+  gi.samples: 16
+  gi.path.samples: 16
+
+scene:
+  # Camera (transform can also be built from look_at(eye,target,up))
+  - type: pinhole
+    values:
+      name: camera
+      fov: 45.0
+      aspect: 1.333333
+      transform:
+        m00: 1
+        m01: 0
+        m02: 0
+        m03: 0
+        m10: 0
+        m11: 0
+        m12: -1
+        m13: -205
+        m20: 0
+        m21: 1
+        m22: 0
+        m23: 50
+        m30: 0
+        m31: 0
+        m32: 0
+        m33: 1
+
+  # Debug view shaders (present in older scene files; not active unless overridden)
+  - type: view-caustics
+    values:
+      name: debug_caustics
+
+  - type: view-global
+    values:
+      name: debug_globals
+
+  - type: view-irradiance
+    values:
+      name: debug_gi
+
+  # Material shaders
+  - type: diffuse
+    values:
+      name: Grey
+      diffuse: { r: 0.7, g: 0.7, b: 0.7 }
+
+  - type: diffuse
+    values:
+      name: Blue
+      diffuse: { r: 0.25, g: 0.25, b: 0.8 }
+
+  - type: diffuse
+    values:
+      name: Red
+      diffuse: { r: 0.8, g: 0.25, b: 0.25 }
+
+  - type: mirror
+    values:
+      name: Mirror
+      refl: { r: 0.7, g: 0.7, b: 0.7 }
+
+  - type: glass
+    values:
+      name: Glass
+      eta: 1.6
+      color: { r: 1, g: 1, b: 1 }
+
+  # Cornell box light
+  - type: light:cornellbox
+    values:
+      name: cornell_light
+      corner0: { x: -60, y: -60, z: 0 }
+      corner1: { x: 60, y: 60, z: 100 }
+      left: { r: 0.80, g: 0.25, b: 0.25 }
+      right: { r: 0.25, g: 0.25, b: 0.80 }
+      top: { r: 0.70, g: 0.70, b: 0.70 }
+      bottom: { r: 0.70, g: 0.70, b: 0.70 }
+      back: { r: 0.70, g: 0.70, b: 0.70 }
+      emit: { r: 15, g: 15, b: 15 }
+      samples: 32
+
+  # Spheres (instance transform uses translate * scale(radius))
+  - type: geom:sphere
+    values:
+      name: mirror_sphere_geom
+      instance:
+        name: mirror_sphere_inst
+        shaders: [Mirror]
+        transform:
+          m00: 20
+          m01: 0
+          m02: 0
+          m03: -30
+          m10: 0
+          m11: 20
+          m12: 0
+          m13: 30
+          m20: 0
+          m21: 0
+          m22: 20
+          m23: 20
+          m30: 0
+          m31: 0
+          m32: 0
+          m33: 1
+
+  - type: geom:sphere
+    values:
+      name: glass_sphere_geom
+      instance:
+        name: glass_sphere_inst
+        shaders: [Glass]
+        transform:
+          m00: 20
+          m01: 0
+          m02: 0
+          m03: 28
+          m10: 0
+          m11: 20
+          m12: 0
+          m13: 2
+          m20: 0
+          m21: 0
+          m22: 20
+          m23: 20
+          m30: 0
+          m31: 0
+          m32: 0
+          m33: 1

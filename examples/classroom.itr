@@ -1,0 +1,61 @@
+name: _mainScene
+
+image:
+  resolutionX: 1920
+  resolutionY: 1080
+  aaMin: 0
+  aaMax: 1
+  aaSamples: 4
+  filter: gaussian
+  gi.engine: path
+  gi.samples: 16
+
+include_path:
+  - "/Users/afrajag/Desktop/Rust test/iTrace/Rust_from_Java/examples"
+
+texture_path:
+  - "/Users/afrajag/Desktop/Rust test/iTrace/Rust_from_Java/examples"
+
+scene:
+  - type: pinhole
+    values:
+      name: camera
+      eye:
+        x: 2.5764
+        y: -4.46575
+        z: 1.09448
+      target:
+        x: 2.32435
+        y: -3.4981
+        z: 1.10567
+      up:
+        x: 0.00282599
+        y: -0.0108364
+        z: 0.999937
+      fov: 65.2385
+      aspect: 1.77778
+      shutterOpen: 0.0
+      shutterClose: 0.0
+      shiftX: 0.0
+      shiftY: 0.0
+  - type: sunsky
+    values:
+      name: sunsky
+      up: { x: 0.0, y: 0.0, z: 1.0 }
+      east: { x: 1.0, y: 0.0, z: 0.0 }
+      sunDirection:
+        x: -0.873955
+        y: 0.0824965
+        z: -0.478955
+      turbidity: 3.0
+      samples: 64
+      extendSky: false
+      groundColor: null
+  - type: file_mesh
+    values:
+      name: scene_mesh
+      filename: classroom.obj
+      smooth_normals: true
+      instance:
+        name: scene_mesh.instance
+        geometry: scene_mesh

@@ -1,0 +1,49 @@
+name: SkyTest
+
+image:
+  resolutionX: 320
+  resolutionY: 180
+  aaMin: 0
+  aaMax: 0
+  aaSamples: 1
+  filter: gaussian
+  gi.engine: none
+
+scene:
+  - type: pinhole
+    values:
+      name: camera
+      fov: 60.0
+      aspect: 1.7777778
+      shift.x: 0.0
+      shift.y: 0.0
+      shutter.open: 0.0
+      shutter.close: 0.0
+      transform:
+        m00: 1.0
+        m01: 0.0
+        m02: 0.0
+        m03: 0.0
+        m10: 0.0
+        m11: 1.0
+        m12: 0.0
+        m13: 0.0
+        m20: 0.0
+        m21: 0.0
+        m22: 1.0
+        m23: 0.0
+        m30: 0.0
+        m31: 0.0
+        m32: 0.0
+        m33: 1.0
+
+  - type: sunsky
+    values:
+      name: sunsky
+      up: { x: 0.0, y: 1.0, z: 0.0 }
+      east: { x: 1.0, y: 0.0, z: 0.0 }
+      sunDirection: { x: 0.3, y: 1.0, z: -0.2 }
+      turbidity: 3.0
+      samples: 16
+      extendSky: false
+      groundColor: { r: 0.1, g: 0.1, b: 0.1 }

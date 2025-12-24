@@ -1,0 +1,53 @@
+name: Sponza Crytek (OBJ)
+
+# This file is a runnable wrapper around `test_include.itr`.
+# It sets include/texture search paths and a camera/light so you can render it directly.
+
+image:
+  resolutionX: 1280
+  resolutionY: 720
+  aaMin: 0
+  aaMax: 1
+  filter: gaussian
+  gi.engine: path
+  gi.samples: 16
+  depths.diffuse: 4
+  depths.reflection: 3
+  depths.refraction: 2
+
+# Update these paths if your assets live elsewhere.
+include_path:
+  - /Users/afrajag/Desktop/Rust test/objs/sponza-crytek/
+
+texture_path:
+  - /Users/afrajag/Desktop/Rust test/objs/sponza-crytek/
+
+
+include:
+  - test_include.itr
+
+scene:
+  - type: pinhole
+    values:
+      name: camera
+      # Initial guess; adjust for your asset scale.
+      eye: { x: 0.0, y: 1.5, z: -4.0 }
+      target: { x: 0.0, y: 1.5, z: 0.0 }
+      up: { x: 0.0, y: 1.0, z: 0.0 }
+      fov: 60.0
+      aspect: 1.77778
+      shutterOpen: 0.0
+      shutterClose: 0.0
+      shiftX: 0.0
+      shiftY: 0.0
+
+  - type: sunsky
+    values:
+      name: sunsky
+      up: { x: 0.0, y: 1.0, z: 0.0 }
+      east: { x: 0.0, y: 0.0, z: 1.0 }
+      sunDirection: { x: 0.3, y: 1.0, z: 0.2 }
+      turbidity: 3.0
+      samples: 64
+      extendSky: false
+      groundColor: null

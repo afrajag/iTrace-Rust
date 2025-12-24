@@ -1,0 +1,61 @@
+name: Scene
+
+image:
+  resolutionX: 733
+  resolutionY: 994
+  aaMin: 0
+  aaMax: 1
+  aaSamples: 4
+  filter: gaussian
+  gi.engine: path
+  gi.samples: 16
+
+include_path:
+  - "/Users/afrajag/Desktop/Rust test/iTrace/Rust_from_Java/examples"
+
+texture_path:
+  - "/Users/afrajag/Desktop/Rust test/iTrace/Rust_from_Java/examples"
+
+scene:
+  - type: pinhole
+    values:
+      name: camera
+      eye:
+        x: 0.159436
+        y: -5.67802
+        z: 1.08489
+      target:
+        x: 0.159436
+        y: -4.67802
+        z: 1.08489
+      up:
+        x: 0
+        y: -4.37114e-08
+        z: 1
+      fov: 49.1343
+      aspect: 0.737425
+      shutterOpen: 0.0
+      shutterClose: 0.0
+      shiftX: 0.0
+      shiftY: 0.137
+  - type: sunsky
+    values:
+      name: sunsky
+      up: { x: 0.0, y: 0.0, z: 1.0 }
+      east: { x: 1.0, y: 0.0, z: 0.0 }
+      sunDirection:
+        x: -0.849828
+        y: -6.35436e-08
+        z: -0.527061
+      turbidity: 3.0
+      samples: 64
+      extendSky: false
+      groundColor: null
+  - type: file_mesh
+    values:
+      name: scene_mesh
+      filename: LuxCore2.1Benchmark.obj
+      smooth_normals: true
+      instance:
+        name: scene_mesh.instance
+        geometry: scene_mesh
